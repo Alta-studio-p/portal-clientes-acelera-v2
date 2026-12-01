@@ -1,6 +1,6 @@
 import {getSql} from '@/lib/db';
 import {secretMatches} from '@/lib/claude-summary.mjs';
-import {authorizeSummaryJob,summaryPayload,dispatchSummaries,completeSummaryJob,startSummaryJob} from '@/lib/claude-summary-store.mjs';
+import {authorizeSummaryJob,summaryPayload,dispatchSummaries,completeSummaryJob,startSummaryJob,startClassificationBatch} from '@/lib/claude-summary-store.mjs';
 import {after} from 'next/server';
 import {deliverCoachFollowups,testWorkspaceMail} from '@/lib/coach-followup-mail.mjs';
 
@@ -46,6 +46,9 @@ export async function POST(request:Request) {
   }
   if (body?.action==='start' && job.fixture && job.status==='pending') {
     try {return reply({ok:true,...await startSummaryJob(getSql(),id,{fixture:true})});} catch {return reply({error:'Dispatch unavailable'},503);}
+  }
+  if(body?.action==='start'&&!job.fixture&&job.task==='classify_call'&&job.snapshot?.batch&&job.status==='pending'){
+    try{return reply({ok:true,...await startClassificationBatch(getSql(),job)});}catch{return reply({error:'Dispatch unavailable'},503);}
   }
   try {
     const result=await completeSummaryJob(getSql(),id,authorization,body?.result);
