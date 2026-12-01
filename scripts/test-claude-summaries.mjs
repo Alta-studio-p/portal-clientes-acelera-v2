@@ -125,7 +125,7 @@ test('only real provider refusals pause production dispatch',async()=>{
       }
       throw Error('Paused dispatch must not read or write calls');
     };
-    assert.deepEqual(await dispatchSummaries(sql),{status:'provider_cooldown',started:0});
+    assert.deepEqual(await dispatchSummaries(sql,{now:new Date('2026-12-02T02:00:00Z')}),{status:'provider_cooldown',started:0});
     assert.equal(queries.length,2);
   } finally {
     names.forEach((name,index)=>{if(previous[index]===undefined)delete process.env[name];else process.env[name]=previous[index];});

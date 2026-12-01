@@ -62,9 +62,16 @@ coach no impide registrar las fuentes restantes.
 
 ## Entrega y recuperación
 
-La recepción llama al despachador después de guardar la cola. El callback de
-Claude entrega el correo después de persistir su resultado. El cron horario
-recupera trabajos pendientes. Los resultados no se exponen en vistas de clientes.
+La recepción solo guarda la cola; no inicia Claude al terminar cada llamada.
+El cron diario inicia el procesamiento a las 21:00 en `America/Bogota`
+(`0 2 * * *` en UTC, el día siguiente). Los callbacks continúan los lotes durante
+la hora de procesamiento nocturna, conservando los límites compartidos. Las
+invocaciones automáticas anteriores a esa hora no procesan ni envían correos.
+Los trabajos que no alcancen a iniciarse quedan pendientes para la noche siguiente.
+Los callbacks tardíos pueden guardar resultados; la entrega pendiente se recupera
+en el siguiente procesamiento nocturno. Las pruebas ficticias y las revisiones
+históricas explícitas usan sus autorizaciones limitadas y no cambian el horario
+automático. Los resultados no se exponen en vistas de clientes.
 
 El identificador de grabación es único; eventos repetidos no duplican trabajos.
 La fila de entrega se reclama bajo bloqueo antes de llamar a SMTP. Una respuesta

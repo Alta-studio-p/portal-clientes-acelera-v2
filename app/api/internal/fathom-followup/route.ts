@@ -1,8 +1,6 @@
-import {after} from 'next/server';
 import {getSql} from '@/lib/db';
 import {verifyFathomSignature} from '@/lib/coach-followup.mjs';
 import {receiveCoachFollowup} from '@/lib/coach-followup-store.mjs';
-import {dispatchSummaries} from '@/lib/claude-summary-store.mjs';
 
 export const runtime='nodejs';
 export const maxDuration=120;
@@ -22,7 +20,6 @@ export async function POST(request:Request) {
   try{payload=JSON.parse(raw);}catch{return Response.json({error:'Invalid body'},{status:400});}
   try{
     const outcome=await receiveCoachFollowup(sql,config.source_key,request.headers.get('webhook-id'),payload);
-    if(outcome.accepted)after(async()=>{try{await dispatchSummaries(sql);}catch{/* The hourly dispatcher recovers pending work. */}});
     return Response.json({ok:outcome.status===200},{status:outcome.status,headers:{'Cache-Control':'no-store'}});
   }catch{return Response.json({error:'Temporarily unavailable'},{status:503});}
 }

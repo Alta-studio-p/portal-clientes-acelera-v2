@@ -2,7 +2,7 @@ import {getSql} from '@/lib/db';
 import {secretMatches} from '@/lib/claude-summary.mjs';
 import {authorizeSummaryJob,summaryPayload,dispatchSummaries,completeSummaryJob,startSummaryJob,startClassificationBatch} from '@/lib/claude-summary-store.mjs';
 import {after} from 'next/server';
-import {deliverCoachFollowups,testWorkspaceMail} from '@/lib/coach-followup-mail.mjs';
+import {testWorkspaceMail} from '@/lib/coach-followup-mail.mjs';
 
 export const runtime='nodejs';
 export const maxDuration=120;
@@ -52,7 +52,7 @@ export async function POST(request:Request) {
   }
   try {
     const result=await completeSummaryJob(getSql(),id,authorization,body?.result);
-    if(result.status===200&&job.task==='coach_followup'&&!job.fixture)after(async()=>{try{await deliverCoachFollowups(getSql());}catch{/* Pending mail is retried by the scheduled dispatcher. */}});
+    if(result.status===200&&!job.fixture)after(async()=>{try{await dispatchSummaries(getSql());}catch{/* The next nightly run recovers pending work. */}});
     return reply(result.status===200?{ok:true}:{error:'Result rejected'},result.status);
   } catch {return reply({error:'Result unavailable'},503);}
 }
