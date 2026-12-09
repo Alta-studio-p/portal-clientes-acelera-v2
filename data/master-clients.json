@@ -68,5 +68,7 @@
   { "name": "Carlos Díaz", "emails": ["carlosdiaz83@gmail.com"] },
   { "name": "Lina Rodríguez", "emails": ["rodriguezcha.lina@gmail.com"] },
   { "name": "Álvaro Isaza", "aliases": ["Alvaro Mario Isaza del Castillo"], "emails": ["alvaro_isaza@hotmail.com"] },
-  { "name": "Juan Pablo Garcés", "emails": ["jpgarcesr@hotmail.com"] }
+  { "name": "Juan Pablo Garcés", "emails": ["jpgarcesr@hotmail.com"] },
+  { "name": "Sergio Torres", "aliases": ["Sergio Leonardo Torres Pardo", "Sergio Torres Pardo"], "emails": ["torres.sergio83@googlemail.com", "storresp.work@gmail.com"] },
+  { "name": "Tatiana Ramírez", "aliases": ["Tatiana Ramirez"], "emails": ["tattaramirezo@gmail.com"] }
 ]
