@@ -16,7 +16,8 @@ export async function requestClientRegistration(_previous: RegistrationState, fo
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { error: 'Escribe un correo válido.', message: null };
   }
-  if (password.length < 10 || password.length > 128) return { error: 'Usa una contraseña de entre 10 y 128 caracteres.', message: null };
+  if (password.length < 1) return { error: 'Escribe una contraseña.', message: null };
+  if (password.length > 128) return { error: 'La contraseña es demasiado larga. Usa una más corta.', message: null };
   if (Buffer.byteLength(password, 'utf8') > 72) return { error: 'La contraseña es demasiado larga. Usa una más corta.', message: null };
   if (password !== String(form.get('confirmPassword') ?? '')) return { error: 'Las contraseñas no coinciden.', message: null };
   if (email.endsWith('@joinaceleratalent.com')) return { error: unavailable, message: null };

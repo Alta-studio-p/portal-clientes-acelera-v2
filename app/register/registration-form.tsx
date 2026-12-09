@@ -15,12 +15,12 @@ export function RegistrationForm() {
         className="min-h-11 w-full rounded-md border border-border bg-surface px-3 py-2 text-base outline-none focus:border-accent focus:ring-1 focus:ring-accent" />
     </div>
     <label className="block text-sm font-medium" htmlFor="registration-password">Contraseña
-      <input id="registration-password" name="password" type="password" required minLength={10} maxLength={128} autoComplete="new-password" disabled={pending}
+      <input id="registration-password" name="password" type="password" required maxLength={128} autoComplete="new-password" disabled={pending}
         className="mt-2 min-h-11 w-full rounded-md border border-border bg-surface px-3 py-2 text-base outline-none focus:ring-2 focus:ring-accent/20" />
-      <span className="mt-1 block text-xs font-normal text-muted">Mínimo 10 caracteres.</span>
+      
     </label>
     <label className="block text-sm font-medium" htmlFor="registration-confirm">Confirmar contraseña
-      <input id="registration-confirm" name="confirmPassword" type="password" required minLength={10} maxLength={128} autoComplete="new-password" disabled={pending}
+      <input id="registration-confirm" name="confirmPassword" type="password" required maxLength={128} autoComplete="new-password" disabled={pending}
         className="mt-2 min-h-11 w-full rounded-md border border-border bg-surface px-3 py-2 text-base outline-none focus:ring-2 focus:ring-accent/20" />
     </label>
     {state.error && <p role="alert" className="text-sm text-red-700">{state.error}</p>}

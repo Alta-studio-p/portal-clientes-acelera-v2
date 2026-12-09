@@ -11,7 +11,8 @@ import { createClient } from '@/lib/supabase/server';
 // admin/coach accounts don't have one.
 export async function setNewPassword(_previous: { error: string | null }, form: FormData): Promise<{ error: string | null }> {
   const password = String(form.get('password') ?? '');
-  if (password.length < 10 || password.length > 128) return { error: 'Usa una contraseña de entre 10 y 128 caracteres.' };
+  if (password.length < 1) return { error: 'Escribe una contraseña.' };
+  if (password.length > 128) return { error: 'La contraseña es demasiado larga. Usa una más corta.' };
   if (Buffer.byteLength(password, 'utf8') > 72) return { error: 'La contraseña es demasiado larga. Usa una más corta.' };
   if (password !== String(form.get('confirmPassword') ?? '')) return { error: 'Las contraseñas no coinciden.' };
   const session = await getSessionProfile();

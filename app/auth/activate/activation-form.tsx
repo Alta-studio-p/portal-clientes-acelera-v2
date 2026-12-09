@@ -57,9 +57,8 @@ export function ActivationForm() {
   const input = 'mt-2 h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20';
   return <form action={action} className="space-y-4">
     <p className="break-words text-sm text-muted">{email}</p>
-    <label className="block text-sm">Contraseña<input className={input} name="password" type="password" autoComplete="new-password" minLength={10} maxLength={128} required disabled={pending} /></label>
-    <label className="block text-sm">Confirmar contraseña<input className={input} name="confirmPassword" type="password" autoComplete="new-password" minLength={10} maxLength={128} required disabled={pending} /></label>
-    <p className="text-xs text-muted">Mínimo 10 caracteres.</p>
+    <label className="block text-sm">Contraseña<input className={input} name="password" type="password" autoComplete="new-password" maxLength={128} required disabled={pending} /></label>
+    <label className="block text-sm">Confirmar contraseña<input className={input} name="confirmPassword" type="password" autoComplete="new-password" maxLength={128} required disabled={pending} /></label>
     {state.error && <p role="alert" className="text-sm text-[var(--danger)]">{state.error}</p>}
     <button disabled={pending} className="min-h-11 w-full rounded-md bg-accent px-4 text-sm font-medium text-white disabled:opacity-50">{pending ? 'Guardando…' : 'Guardar contraseña y entrar'}</button>
   </form>;
