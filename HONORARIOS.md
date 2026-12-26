@@ -25,7 +25,11 @@ resúmenes. El SQL también está en `neon-add-coach-fees.sql`.
 ## Comportamiento
 
 - Cada llamada con coach y fecha aparece automáticamente, una sola vez por su ID.
-- Cada llamada parte de las horas que marca su duración en Fathom, a COP 100.000 por hora: hasta 35 min = 0,5 h; hasta 80 min = 1 h; hasta 105 min = 1,5 h; más = 2 h. **El máximo que se paga es 2 horas (COP 200.000)**; el editor no deja guardar más. Se conservan los valores editados.
+- Cada llamada se valora según su duración en Fathom, a COP 100.000 por hora:
+  - Desde diciembre de 2026: hasta 40 min = 0,5 h ($50.000); hasta 53 min = 0,75 h ($75.000); más = 1 h ($100.000).
+  - Noviembre de 2026: hasta 47 min = 0,5 h; más = 1 h.
+  - Antes de noviembre de 2026: hasta 35 min = 0,5 h; hasta 80 min = 1 h; hasta 105 min = 1,5 h; más = 2 h.
+- El editor permite ajustar una actividad a mano hasta 2 horas (COP 200.000). Se conservan los valores editados.
 - Al cambiar las horas de una llamada en el editor, se recalcula su valor a esa tarifa.
 - Los trabajos sin llamada se pueden registrar como actividades manuales.
 - La fecha de pago marca una actividad como pagada; exige valor y tipo de pago.
