@@ -26,10 +26,10 @@ test('three duration bands use exact seconds without rounding and have no long-c
   for (const minutes of [1 / 60, 15, 29, 30, 35, 40]) {
     assert.equal(callHours.hoursForMinutes(minutes) * fees.CALL_HOURLY_RATE, 50_000);
   }
-  for (const minutes of [40 + 1 / 60, 45, 45.08, 47, 48, 53]) {
+  for (const minutes of [40 + 1 / 60, 45, 45.08, 47, 48, 50 - 1 / 60]) {
     assert.equal(callHours.hoursForMinutes(minutes) * fees.CALL_HOURLY_RATE, 75_000);
   }
-  for (const minutes of [53 + 1 / 60, 53.78, 70, 80, 105, 180]) {
+  for (const minutes of [50, 50 + 1 / 60, 53, 53.78, 70, 80, 105, 180]) {
     assert.equal(callHours.hoursForMinutes(minutes) * fees.CALL_HOURLY_RATE, 100_000);
   }
   for (const minutes of [null, undefined, 0, -1, NaN, Infinity, 'invalid']) {
@@ -42,7 +42,7 @@ test('new rates do not reprice prior months', () => {
     assert.equal(callHours.hoursForMinutes(minutes, '2026-10-31'), legacy);
     assert.equal(callHours.hoursForMinutes(minutes, '2026-11-01'), minutes <= 47 ? 0.5 : 1);
     assert.equal(callHours.hoursForMinutes(minutes, '2026-11-30'), minutes <= 47 ? 0.5 : 1);
-    assert.equal(callHours.hoursForMinutes(minutes, '2026-12-01'), minutes <= 40 ? 0.5 : minutes <= 53 ? 0.75 : 1);
+    assert.equal(callHours.hoursForMinutes(minutes, '2026-12-01'), minutes <= 40 ? 0.5 : minutes < 50 ? 0.75 : 1);
   }
 });
 
